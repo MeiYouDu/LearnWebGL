@@ -200,7 +200,7 @@ function setBlinnPhongLight(material: Material, light: BlinnPhongLight, position
 export default function CanvasComponent() {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 	const rockGeometryRef = useRef<InstancedGeometry | null>(null);
-	const [rockCount, setRockCount] = useState(ROCK_COUNT);
+	const [rockCount, setRockCount] = useState(ROCK_COUNT / 2);
 	const [ringRadius, setRingRadius] = useState(RING_RADIUS);
 	const [ringThickness, setRingThickness] = useState(RING_THICKNESS);
 	const rockMatrices = useMemo(
@@ -218,7 +218,7 @@ export default function CanvasComponent() {
 		const canvas = canvasRef.current;
 		if (!canvas) return;
 		// Z 轴朝上：小行星带位于 XY 平面，相机从 -Y 方向看向原点
-		const sunPosition = vec3.fromValues(-225, -160, 140);
+		const sunPosition = vec3.fromValues(-225 * 5, -160 * 5, 140 * 5);
 		const camera = new Camera({
 			position: vec3.fromValues(0, -560, 225),
 			front: vec3.normalize(vec3.create(), vec3.fromValues(0, 560, -225)),
