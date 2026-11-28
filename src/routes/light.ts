@@ -75,6 +75,22 @@ const lights: RouteObject[] = [
 				},
 			},
 			{
+				path: "blinnPhong",
+				id: "Blinn-Phong 对比",
+				hydrateFallbackElement: HydrateFallback,
+				lazy: async () => {
+					return {
+						Component: (
+							await import(
+								/* webpackChunkName: "blinnPhong" */
+								/* webpackPrefetch: true */
+								"@/views/light/blinnPhong/index"
+							)
+						).default,
+					};
+				},
+			},
+			{
 				path: "lightCaster",
 				id: "lightCaster",
 				children: [

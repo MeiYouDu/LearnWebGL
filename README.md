@@ -46,6 +46,7 @@ pnpm build       # 生产构建
 | spotLight | 聚光灯 |
 | multipleLight | 多光源混合 |
 | normalVisualization | 法线可视化：把顶点法线展开成线段，可调长度 / 采样步长 / 按方向着色 |
+| blinnPhong | Phong / Blinn-Phong 镜面项左右对比：反射向量 vs 半程向量，可调反光度、对齐指数、只看镜面 |
 
 ### 高级
 
